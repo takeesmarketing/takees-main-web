@@ -1,6 +1,6 @@
 /* ==========================================================================
-   TAKEES CAMPAIGN LANDING PAGE (/marketing-campaign/)
-   Standalone: this file is only loaded by marketing-campaign/index.html.
+   TAKEES CAMPAIGN LANDING PAGE (/takees-landing-page/)
+   Standalone: this file is only loaded by takees-landing-page/index.html.
    ========================================================================== */
 (function () {
   'use strict';
