@@ -1148,6 +1148,13 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 20px;
 }
 
+.founder-bio a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .founder-quote {
   padding: 20px 24px;
   background-color: var(--primary-soft);
