@@ -372,6 +372,36 @@ h1, h2, h3, h4, h5, h6,
   filter: none;
 }
 
+/* CHRISTMAS: Santa hat on the header logo. Delete from here to END CHRISTMAS
+   after the season. */
+.site-header .brand-logo {
+  position: relative;
+  top: 6px; /* makes room for the hat above the logo */
+}
+
+.site-header .brand-logo::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: -23px;
+  width: 40px;
+  height: 32px;
+  background: url("../assets/images/santa-hat.webp") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(20, 20, 40, 0.35));
+  pointer-events: none;
+}
+
+/* Shorter header on phones and tablets: smaller hat */
+@media (max-width: 1023px) {
+  .site-header .brand-logo::after {
+    left: -8px;
+    top: -17px;
+    width: 34px;
+    height: 27px;
+  }
+}
+/* END CHRISTMAS */
+
 .nav-menu {
   display: flex;
   align-items: center;
