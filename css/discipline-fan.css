@@ -1,0 +1,126 @@
+/* ==========================================================================
+   HOME: FIVE DISCIPLINES AS GLASS CARDS
+   The cards wait as a fanned hand and straighten out when scrolled into view.
+   ========================================================================== */
+.disciplines-fan .disciplines-header {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.disciplines-fan .disciplines-desc {
+  margin-inline: auto;
+}
+
+.dfan {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.dfan-card {
+  --tilt: calc(var(--i) - 2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 330px;
+  padding: 22px 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  color: #ffffff;
+  transition: transform 0.5s cubic-bezier(0.2, 1.2, 0.4, 1), border-color 0.4s ease, background-color 0.4s ease;
+}
+
+.dfan-num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a78bfa;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dfan-num::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.dfan-body {
+  position: relative;
+}
+
+.dfan-card h3 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.dfan-card p {
+  margin-top: 12px;
+  color: var(--dark-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .dfan-card:hover {
+    z-index: 5;
+    border-color: rgba(167, 139, 250, 0.4);
+    background: rgba(91, 43, 181, 0.16);
+    transform: translateY(-14px) rotate(calc(var(--tilt) * 1.2deg - 0.6deg));
+  }
+}
+
+/* Waiting: a hand of cards. Opening: the slower move that deals them out. */
+.dfan.is-fanned .dfan-card {
+  transform: translate(calc(var(--tilt) * -24%), calc(var(--tilt) * var(--tilt) * 9px)) rotate(calc(var(--tilt) * 5deg));
+}
+
+.dfan.is-fanned .dfan-card,
+.dfan.is-opening .dfan-card {
+  transition: transform 1.1s cubic-bezier(0.22, 1.25, 0.36, 1), border-color 0.4s ease;
+}
+
+@media (max-width: 1100px) {
+  .dfan { grid-template-columns: repeat(6, 1fr); }
+  .dfan-card { grid-column: span 2; min-height: 290px; }
+  .dfan-card:nth-child(4) { grid-column: 2 / span 2; }
+  .dfan.is-fanned .dfan-card { transform: translateY(24px) rotate(calc(var(--tilt) * 3deg)); }
+}
+
+@media (max-width: 700px) {
+  .disciplines-fan .disciplines-header { margin-bottom: 36px; }
+  .dfan { grid-template-columns: 1fr; gap: 12px; }
+  .dfan-card,
+  .dfan-card:nth-child(4) { grid-column: auto; min-height: 196px; }
+  .dfan-card h3 { font-size: 28px; }
+  .dfan-card p { margin-top: 8px; font-size: 15px; }
+  /* One under another, each card straightens as it arrives */
+  .dfan.is-fanned .dfan-card { transform: none; }
+  .dfan .dfan-card.is-waiting { transform: translateY(26px) rotate(-4deg); }
+  .dfan .dfan-card.is-waiting:nth-child(even) { transform: translateY(26px) rotate(4deg); }
+  .dfan-card { transition-duration: 0.9s, 0.4s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dfan .dfan-card { transform: none !important; }
+}
+
+/* Same room for every text (six lines), so the headings line up */
+@media (min-width: 701px) {
+  .dfan-card h3 { min-height: 2.08em; }
+  .dfan-card p { min-height: 9em; }
+}

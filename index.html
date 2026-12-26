@@ -51,6 +51,8 @@
   <link rel="stylesheet" href="css/style.css?v=20261224-1">
   <link rel="stylesheet" href="css/responsive.css?v=20261118-1">
   <link rel="stylesheet" href="css/clients.css?v=20261118-1">
+  <link rel="stylesheet" href="css/hero-map.css?v=20261226-16">
+  <link rel="stylesheet" href="css/discipline-fan.css?v=20261226-4">
 
   <!-- Favicon -->
   <link rel="icon" href="/takees-logo.ico" sizes="48x48">
@@ -94,7 +96,7 @@
   <!-- =========================================================================
        HERO SECTION
        ========================================================================= -->
-  <section class="home-hero hero-clean" id="homeHero">
+  <section class="home-hero hero-clean hero-mapped" id="homeHero">
     <div class="container">
       <div class="hero-content">
         <h1 class="hero-heading"><span class="hero-muted">Digital</span> <span class="hero-muted">Marketing</span>
@@ -109,6 +111,40 @@
           </a>
           <a href="/works" class="btn hero-btn-light">View Our Work</a>
         </div>
+      </div>
+      <!-- Bangalore map and office card -->
+      <div class="hm-stage">
+        <picture>
+          <source media="(max-width: 480px)" srcset="assets/images/hero-map/bangalore-map-phone.webp">
+          <img class="hm-map" src="assets/images/hero-map/bangalore-map.webp" alt="" width="2400" height="1200">
+        </picture>
+        <div class="hm-card">
+          <div class="hm-photo">
+            <img src="assets/images/hero-map/ub-city-night.webp" alt="UB City in Bangalore at night, with Vidhana Soudha lit up in the distance" width="800" height="517">
+          </div>
+          <div class="hm-body">
+            <p class="hm-title">Takees Marketing</p>
+            <p class="hm-kind">Digital marketing agency<span class="hm-wide">, head office</span></p>
+            <p class="hm-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.500 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><span class="hm-wide">Level 15, Concord Tower 1, </span>UB City, Vittal Mallya Road<span class="hm-wide">, Bangalore 560001</span></span></p>
+          </div>
+          <div class="hm-actions">
+            <a class="is-main" href="https://maps.app.goo.gl/Bqmjr46p9Lk7NBoG8" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.300 3 3 10.600l7.600 2.900 2.900 7.500z"/></svg></i>Directions</a>
+            <a href="tel:+918137890091"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 3.500h3l1.500 4-2 1.600a12 12 0 0 0 5.800 5.800l1.600-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200z"/></svg></i>Call</a>
+            <a class="hm-wide" href="/works"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="m4 16 4.500-4.500 4 4 2.500-2.500 5 4.500"/><circle cx="15.500" cy="9.300" r="1.200"/></svg></i>Our work</a>
+            <a href="/contact"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 5.500 7.500-5.500"/></svg></i>Contact</a>
+          </div>
+        </div>
+        <span class="hm-pin" aria-hidden="true">
+          <svg viewBox="0 0 48 62">
+            <defs>
+              <linearGradient id="hmPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a38c4"/><stop offset="1" stop-color="#4a2196"/></linearGradient>
+            </defs>
+            <path d="M24 1C11.300 1 1 11.200 1 23.900c0 14 13.800 21.400 21 35.500a2.300 2.300 0 0 0 4 0c7.200-14.100 21-21.500 21-35.500C47 11.200 36.700 1 24 1z" fill="url(#hmPin)" stroke="#3a1876"/>
+            <circle cx="24" cy="23.500" r="15.500" fill="#fff"/>
+          </svg>
+          <img src="assets/Vector.png" alt="">
+        </span>
+        <span class="hm-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Photo: <a href="https://commons.wikimedia.org/wiki/File:UB_City_at_night_.jpg" target="_blank" rel="noopener">Kshitiz Bathwal</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</span>
       </div>
     </div>
   </section>
@@ -352,7 +388,7 @@
   <!-- =========================================================================
        DARK SECTION: FIVE DISCIPLINES. ONE DIRECTION.
        ========================================================================= -->
-  <section class="dark-disciplines-section" id="disciplines">
+  <section class="dark-disciplines-section disciplines-fan" id="disciplines">
     <div class="container">
       <div class="disciplines-inner">
         <div class="disciplines-header">
@@ -364,41 +400,42 @@
           </p>
         </div>
 
-        <div class="disciplines-row">
-          <div class="discipline-item">
-            <div class="discipline-num">01</div>
-            <div class="discipline-name">Market Intelligence</div>
-            <p class="discipline-text">Deep competitive audits and buyer intent profiling before spending a single ad
-              rupee.</p>
-          </div>
-
-          <div class="discipline-item">
-            <div class="discipline-num">02</div>
-            <div class="discipline-name">Brand Positioning</div>
-            <p class="discipline-text">Clear, defensible positioning and compelling visual identity that stands out
-              instantly.</p>
-          </div>
-
-          <div class="discipline-item">
-            <div class="discipline-num">03</div>
-            <div class="discipline-name">Web Architecture</div>
-            <p class="discipline-text">Conversion-optimized, lightning-fast digital storefronts built on clean, modern
-              code.</p>
-          </div>
-
-          <div class="discipline-item">
-            <div class="discipline-num">04</div>
-            <div class="discipline-name">Omnichannel Ads</div>
-            <p class="discipline-text">Targeted paid acquisition across Google, Meta, and LinkedIn with continuous ROAS
-              tracking.</p>
-          </div>
-
-          <div class="discipline-item">
-            <div class="discipline-num">05</div>
-            <div class="discipline-name">Scale &amp; Optimize</div>
-            <p class="discipline-text">Conversion rate testing, organic search expansion, and compounding pipeline
-              growth.</p>
-          </div>
+        <div class="dfan">
+          <article class="dfan-card" style="--i:0">
+            <span class="dfan-num">01</span>
+            <div class="dfan-body">
+              <h3>Market Intelligence</h3>
+              <p>Deep competitive audits and buyer intent profiling before spending a single ad rupee.</p>
+            </div>
+          </article>
+          <article class="dfan-card" style="--i:1">
+            <span class="dfan-num">02</span>
+            <div class="dfan-body">
+              <h3>Brand Positioning</h3>
+              <p>Clear, defensible positioning and compelling visual identity that stands out instantly.</p>
+            </div>
+          </article>
+          <article class="dfan-card" style="--i:2">
+            <span class="dfan-num">03</span>
+            <div class="dfan-body">
+              <h3>Web Architecture</h3>
+              <p>Conversion-optimized, lightning-fast digital storefronts built on clean, modern code.</p>
+            </div>
+          </article>
+          <article class="dfan-card" style="--i:3">
+            <span class="dfan-num">04</span>
+            <div class="dfan-body">
+              <h3>Omnichannel Ads</h3>
+              <p>Targeted paid acquisition across Google, Meta, and LinkedIn with continuous ROAS tracking.</p>
+            </div>
+          </article>
+          <article class="dfan-card" style="--i:4">
+            <span class="dfan-num">05</span>
+            <div class="dfan-body">
+              <h3>Scale &amp; Optimize</h3>
+              <p>Conversion rate testing, organic search expansion, and compounding pipeline growth.</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -734,8 +771,8 @@
           <h3 class="footer-col-title">LOCATIONS</h3>
           <ul class="footer-links">
             <li><a href="/" class="footer-link">Digital Marketing Kannur</a></li>
-            <li><a href="https://takees.in/digital-marketing-company-in-bangalore/" class="footer-link">Digital Marketing Bangalore</a></li>
-            <li><a href="https://takees.in/digital-marketing-agency-kochi/" class="footer-link">Digital
+            <li><a href="/digital-marketing-company-in-bangalore/" class="footer-link">Digital Marketing Bangalore</a></li>
+            <li><a href="/digital-marketing-agency-kochi/" class="footer-link">Digital
                 Marketing Kochi</a></li>
             <li><a href="/contact#whereToFind" class="footer-link">Digital Marketing Calicut</a></li>
           </ul>
@@ -769,6 +806,7 @@
 
   <!-- JavaScript -->
   <script src="js/main.js?v=20261118-1"></script>
+  <script src="js/discipline-fan.js?v=20261226-1"></script>
 </body>
 
 </html>
