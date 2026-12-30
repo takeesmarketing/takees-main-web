@@ -54,13 +54,12 @@ const server = http.createServer((req, res) => {
     'contact-takees-marketing-company': '/contact',
     'contact-page-of-best-digital-marketing-agency-in-kannur': '/contact',
     'best-digital-marketing-agency-in-bangalore': '/blog-details',
-    'best-digital-marketing-company-in-bangalore': '/digital-marketing-company-in-bangalore/',
-    'best-digital-marketing-company-in-bangalore-takees': '/digital-marketing-company-in-bangalore/',
-    'social-media-marketing-in-bangalore': '/digital-marketing-company-in-bangalore/',
-    'website-developer-in-bangalore': '/digital-marketing-company-in-bangalore/',
-    'digital-marketing-company-in-kannur': '/',
-    'website-developer-in-kannur': '/',
-    'social-media-marketing-for-small-businesses-in-kannur': '/',
+    'best-digital-marketing-company-in-bangalore': '/',
+    'best-digital-marketing-company-in-bangalore-takees': '/',
+    'social-media-marketing-in-bangalore': '/',
+    'website-developer-in-bangalore': '/',
+    'website-developer-in-kannur': '/digital-marketing-company-in-kannur/',
+    'social-media-marketing-for-small-businesses-in-kannur': '/digital-marketing-company-in-kannur/',
     'latest-ai-tools-for-marketers-to-use-not-to-miss-it': '/ai-tools',
     'best-ai-tools-of-2026': '/ai-tools',
     'co-working-space-in-kannur-takees-park-kannur': 'https://takeescowork.com/'
@@ -74,12 +73,14 @@ const server = http.createServer((req, res) => {
   if (['/kochi', '/kochi.html', '/kochi/', '/kochi/index.html'].includes(reqUrl)) return redirect(KOCHI);
   const servingKochi = reqUrl === KOCHI;
   if (servingKochi) reqUrl = '/kochi.html';
-  // The Bangalore page is at /digital-marketing-company-in-bangalore/ (served from bangalore.html)
-  const BANGALORE = '/digital-marketing-company-in-bangalore/';
-  if (reqUrl === BANGALORE.slice(0, -1)) return redirect(BANGALORE);
-  if (['/bangalore', '/bangalore.html', '/bangalore/', '/bangalore/index.html'].includes(reqUrl)) return redirect(BANGALORE);
-  const servingBangalore = reqUrl === BANGALORE;
-  if (servingBangalore) reqUrl = '/bangalore.html';
+  // The Kannur page is at /digital-marketing-company-in-kannur/ (served from kannur.html)
+  const KANNUR = '/digital-marketing-company-in-kannur/';
+  if (reqUrl === KANNUR.slice(0, -1)) return redirect(KANNUR);
+  if (['/kannur', '/kannur.html', '/kannur/', '/kannur/index.html'].includes(reqUrl)) return redirect(KANNUR);
+  const servingKannur = reqUrl === KANNUR;
+  if (servingKannur) reqUrl = '/kannur.html';
+  // The home page is now the Bangalore page; its old addresses go to the home page
+  if (/^\/(digital-marketing-company-in-bangalore\/?|bangalore(\.html|\/|\/index\.html)?)$/.test(reqUrl)) return redirect('/');
   // The Method page was removed; old links go to About Us
   if (/^\/((bangalore|kochi)\/)?method\.html$/.test(reqUrl)) return redirect('/about');
   // Old folder pages (/bangalore/about.html …) → the shared page
@@ -95,7 +96,7 @@ const server = http.createServer((req, res) => {
     reqUrl = `/articles/${article[1]}.html`;
   }
 
-  const page = !servingKochi && !servingBangalore && reqUrl.match(/^\/([a-z0-9-]+)(\.html|\/)?$/);
+  const page = !servingKochi && !servingKannur && reqUrl.match(/^\/([a-z0-9-]+)(\.html|\/)?$/);
   if (page) {
     const [, name, suffix] = page;
     if (oldAddresses[name]) return redirect(oldAddresses[name]);

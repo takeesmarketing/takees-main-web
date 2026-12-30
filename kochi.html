@@ -90,9 +90,10 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261224-1">
-  <link rel="stylesheet" href="/css/responsive.css?v=20261118-1">
+  <link rel="stylesheet" href="/css/style.css?v=20261228-1">
+  <link rel="stylesheet" href="/css/responsive.css?v=20261226-4">
   <link rel="stylesheet" href="/css/clients.css?v=20261118-1">
+  <link rel="stylesheet" href="/css/hero-map.css?v=20261226-16">
   <link rel="stylesheet" href="/css/kochi.css?v=20261210d">
   <link rel="icon" href="/takees-logo.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/takees-logo-192.png">
@@ -129,7 +130,7 @@
     <!-- =========================================================================
        HERO SECTION
        ========================================================================= -->
-  <section class="home-hero hero-clean" id="homeHero">
+  <section class="home-hero hero-clean hero-mapped" id="homeHero">
     <div class="container">
       <div class="hero-content">
         <h1 class="hero-heading"><span class="hero-muted">Digital</span> <span class="hero-muted">Marketing</span>
@@ -145,6 +146,40 @@
           </a>
           <a href="/works" class="btn hero-btn-light">View Our Work</a>
         </div>
+      </div>
+      <!-- Kochi map and contact card -->
+      <div class="hm-stage">
+        <picture>
+          <source media="(max-width: 480px)" srcset="/assets/images/hero-map/kochi-map-phone.webp">
+          <img class="hm-map" src="/assets/images/hero-map/kochi-map.webp" alt="" width="2400" height="1200">
+        </picture>
+        <div class="hm-card">
+          <div class="hm-photo">
+            <img src="/assets/images/hero-map/takees-office.webp" alt="Takees logo on the wall of a meeting room" width="800" height="517">
+          </div>
+          <div class="hm-body">
+            <p class="hm-title">Takees Marketing</p>
+            <p class="hm-kind">Digital marketing agency for Kochi</p>
+            <p class="hm-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.500 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Kochi, Kerala</span></p>
+          </div>
+          <div class="hm-actions">
+            <a class="is-main" href="https://wa.me/918137890091?text=Hi%20Takees%20Marketing%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.200a8.500 8.500 0 1 1 3.100 3z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg></i>WhatsApp</a>
+            <a href="tel:+918137890091"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 3.500h3l1.500 4-2 1.600a12 12 0 0 0 5.800 5.800l1.600-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200z"/></svg></i>Call</a>
+            <a class="hm-wide" href="/works"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="m4 16 4.500-4.500 4 4 2.500-2.500 5 4.500"/><circle cx="15.500" cy="9.300" r="1.200"/></svg></i>Our work</a>
+            <a href="/contact"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 5.500 7.500-5.500"/></svg></i>Contact</a>
+          </div>
+        </div>
+        <span class="hm-pin" aria-hidden="true">
+          <svg viewBox="0 0 48 62">
+            <defs>
+              <linearGradient id="hmPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a38c4"/><stop offset="1" stop-color="#4a2196"/></linearGradient>
+            </defs>
+            <path d="M24 1C11.300 1 1 11.200 1 23.900c0 14 13.800 21.400 21 35.500a2.300 2.300 0 0 0 4 0c7.200-14.100 21-21.500 21-35.500C47 11.200 36.700 1 24 1z" fill="url(#hmPin)" stroke="#3a1876"/>
+            <circle cx="24" cy="23.500" r="15.500" fill="#fff"/>
+          </svg>
+          <img src="/assets/Vector.png" alt="">
+        </span>
+        <span class="hm-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
       </div>
     </div>
   </section>
@@ -811,8 +846,8 @@
         <div>
           <h3 class="footer-col-title">LOCATIONS</h3>
           <ul class="footer-links">
-            <li><a href="/" class="footer-link">Digital Marketing Kannur</a></li>
-            <li><a href="/digital-marketing-company-in-bangalore/" class="footer-link">Digital Marketing Bangalore</a></li>
+            <li><a href="/" class="footer-link">Digital Marketing Bangalore</a></li>
+            <li><a href="/digital-marketing-company-in-kannur/" class="footer-link">Digital Marketing Kannur</a></li>
             <li><a href="/digital-marketing-agency-kochi/" class="footer-link">Digital Marketing Kochi</a></li>
             <li><a href="/contact#whereToFind" class="footer-link">Digital Marketing Calicut</a></li>
           </ul>

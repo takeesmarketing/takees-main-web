@@ -1,0 +1,568 @@
+/* Blogs page: big newest post, latest list, and a paged grid */
+.bl-section {
+  padding: 40px 0 72px;
+}
+
+.bl-section h2 {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+}
+
+.bl-section a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bl-section [hidden] {
+  display: none;
+}
+
+.bl-meta {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.bl-meta span + span::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 9px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.bl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 10px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--primary-deep);
+}
+
+.bl-tag::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Newest post and the list beside it */
+.bl-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bl-feature {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #1a0b3d;
+}
+
+.bl-feature > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bl-feature:hover > img {
+  transform: scale(1.03);
+}
+
+/* For photos whose subject sits low: show the bottom of the photo. The file has
+   extra height added at the bottom, which only shows blurred behind the title. */
+.bl-feature-low > img {
+  object-position: 57% 100%;
+}
+
+.bl-feature-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  z-index: 0;
+  padding: 24px 28px 26px;
+}
+
+/* Two blur layers with soft top edges, so the photo melts into the blur */
+.bl-feature-panel::before,
+.bl-feature-panel::after {
+  content: "";
+  position: absolute;
+  inset: -130px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 110px);
+  mask-image: linear-gradient(to bottom, transparent, #000 110px);
+}
+
+.bl-feature-panel::after {
+  top: -90px;
+  -webkit-backdrop-filter: blur(20px) brightness(0.72);
+  backdrop-filter: blur(20px) brightness(0.72);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.2) 30px, rgba(0, 0, 0, 0.75) 75px, #000 110px);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.2) 30px, rgba(0, 0, 0, 0.75) 75px, #000 110px);
+}
+
+.bl-feature-title {
+  max-width: 22em;
+  margin: 16px 0 14px;
+  font-size: clamp(1.5rem, 1rem + 1.5vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+.bl-feature .bl-meta {
+  color: #ffffff;
+}
+
+.bl-latest {
+  display: flex;
+  flex-direction: column;
+}
+
+.bl-latest ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-latest a {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.bl-latest img {
+  width: 92px;
+  height: 92px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.bl-latest strong {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 7px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: var(--text-main);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  transition: color var(--transition-fast);
+}
+
+.bl-latest a:hover strong,
+.bl-card:hover h3 {
+  color: var(--primary);
+}
+
+/* Heading, arrows and topics */
+.bl-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 36px 0 28px;
+  scroll-margin-top: var(--header-height);
+}
+
+.bl-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.bl-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #cfcfdb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.bl-arrow:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.bl-arrow:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.bl-filters {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bl-filters button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-transform: none;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.bl-filters button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.bl-filters button[aria-pressed="true"] {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: #ffffff;
+}
+
+/* Cards */
+.bl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.bl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--bg-subtle);
+}
+
+.bl-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.bl-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 12px 14px;
+}
+
+.bl-card .bl-tag {
+  background: #ffffff;
+}
+
+.bl-card h3 {
+  margin: 14px 0 10px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-main);
+  transition: color var(--transition-fast);
+}
+
+/* The whole card opens the post */
+.bl-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+
+.bl-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.bl-card .bl-meta {
+  margin-top: auto;
+}
+
+/* Page numbers */
+.bl-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-light);
+}
+
+.bl-page-numbers {
+  display: flex;
+  gap: 6px;
+}
+
+.bl-page-numbers button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.bl-page-numbers button:hover {
+  background: var(--bg-gray);
+}
+
+.bl-page-numbers button[aria-current] {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.bl-section a:focus-visible,
+.bl-section button:focus-visible,
+.bl-card h3 a:focus-visible::after {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .bl-top {
+    grid-template-columns: 1fr;
+  }
+
+  .bl-feature {
+    min-height: 480px;
+  }
+
+  .bl-latest ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+
+  .bl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bl-section {
+    padding: 20px 0 54px;
+  }
+
+  .bl-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .bl-top {
+    gap: 32px;
+    padding-bottom: 32px;
+  }
+
+  .bl-feature {
+    min-height: 420px;
+    border-radius: 22px;
+  }
+
+  .bl-feature-panel {
+    padding: 18px 18px 20px;
+  }
+
+  .bl-feature-panel::before {
+    top: -90px;
+  }
+
+  .bl-feature-panel::after {
+    top: -60px;
+  }
+
+  .bl-feature-low > img {
+    top: -90px;
+    height: calc(100% + 90px);
+  }
+
+  .bl-latest ul,
+  .bl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bl-latest ul {
+    gap: 18px;
+  }
+
+  .bl-latest a {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .bl-latest img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .bl-head {
+    padding: 28px 0 20px;
+  }
+
+  /* Topics slide sideways on one line */
+  .bl-filters {
+    flex-wrap: nowrap;
+    margin: 0 -18px;
+    padding: 2px 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bl-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bl-pages {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-feature > img {
+    transition: none;
+  }
+
+  .bl-feature:hover > img {
+    transform: none;
+  }
+}
+
+/* Related articles under a post */
+.bl-related {
+  padding: 64px 0 80px;
+}
+
+.bl-related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.bl-section .bl-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #cfcfdb;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.bl-all {
+  flex-shrink: 0;
+}
+
+.bl-all svg {
+  flex-shrink: 0;
+}
+
+.bl-section .bl-all:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Three short cards side by side on tablets, so none is left alone */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bl-related .bl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bl-related .bl-card h3 {
+    font-size: 1.0625rem;
+  }
+
+  .bl-related .bl-excerpt {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .bl-related {
+    padding: 40px 0 54px;
+  }
+
+  .bl-related-head {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .bl-related-head h2 {
+    font-size: clamp(1.1875rem, 6.2vw, 1.5rem);
+  }
+
+  .bl-section .bl-all {
+    padding: 0 14px;
+    font-size: 0.875rem;
+  }
+}

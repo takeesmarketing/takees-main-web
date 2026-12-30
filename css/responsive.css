@@ -89,7 +89,7 @@
   }
 
   .menu-toggle {
-    display: flex;
+    display: grid;
     justify-self: end;
   }
 
@@ -507,4 +507,231 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   MOBILE: cards and spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Cards are as tall as their text, with no empty space below it */
+  .feature-card {
+    min-height: 0;
+    padding: 24px 22px;
+  }
 
+  .offer-card {
+    padding: 24px 22px;
+  }
+
+  /* The arrow sits in the top corner instead of on a line of its own */
+  .offer-card-top {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    margin: 0;
+  }
+
+  .offer-title {
+    padding-right: 34px;
+  }
+
+  /* Number boxes: two in a row, the odd last one full width */
+  .stats-grid-5,
+  .stats-grid-5.stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stats-grid-5 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    padding: 22px 16px;
+    justify-content: flex-start;
+  }
+
+  .stat-number {
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+  }
+
+  /* Numbered service boxes: number and name on one line */
+  .disciplines-inner {
+    padding: 32px 18px;
+  }
+
+  .disciplines-header {
+    margin-bottom: 32px;
+  }
+
+  .disciplines-desc + .btn {
+    margin-top: 22px;
+  }
+
+  .disciplines-row {
+    gap: 12px;
+  }
+
+  .discipline-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 18px;
+  }
+
+  .discipline-num,
+  .discipline-name {
+    margin-bottom: 0;
+  }
+
+  .discipline-text {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
+  /* Blog cards: cover fills the top of the card */
+  .blog-card {
+    min-height: 0;
+  }
+
+  .blog-thumb-box {
+    height: auto;
+    padding: 0;
+  }
+
+  .blog-thumb-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .blog-content {
+    padding: 20px 20px 22px;
+  }
+
+  .blog-item-excerpt {
+    flex-grow: 0;
+    -webkit-line-clamp: 3;
+    margin-bottom: 16px;
+  }
+
+  .blog-category-tag,
+  .ai-card-badge-topright {
+    font-size: 0.75rem;
+  }
+
+  /* Long answers are no longer cut off at the bottom */
+  .faq-item.active .faq-answer {
+    max-height: 900px;
+    padding-bottom: 20px;
+  }
+
+  .faq-answer {
+    padding: 0 20px;
+  }
+
+  /* Headings wrap evenly instead of at the desktop line breaks */
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  .section-title br {
+    display: none;
+  }
+
+  h2,
+  .cta-banner-light-title,
+  .proof-metric,
+  .cta-form-banner h2 {
+    line-height: 1.2;
+  }
+
+  .dark-hero {
+    padding: 72px 0 64px;
+  }
+
+  /* Icon circles stay round next to a long address */
+  .direct-link-item span {
+    flex-shrink: 0;
+  }
+
+  /* A long email address must not push the form past the card */
+  .cta-form-banner > *,
+  .cta-form-banner > * > * {
+    min-width: 0;
+  }
+
+  .direct-link-item {
+    font-size: clamp(0.875rem, 4.3vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+
+  .work-card--brand .brand-card__cat {
+    font-size: 0.75rem;
+  }
+
+  .article-body h3 {
+    line-height: 1.35;
+  }
+
+  .article-body th,
+  .article-body td {
+    padding: 12px;
+    font-size: 0.875rem;
+  }
+
+  /* Less empty space between sections */
+  .stats-section,
+  .team-section,
+  .founder-section,
+  .faq-section,
+  .dark-disciplines-section {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  .cta-form-section {
+    padding: 24px 0 54px;
+  }
+
+  .section-title-wrap {
+    margin-bottom: 32px;
+  }
+
+  /* Contact page form */
+  .where-to-find-title {
+    margin-bottom: 28px;
+  }
+
+  .where-grid-2 {
+    gap: 36px;
+  }
+
+  .where-field-group {
+    margin-bottom: 0;
+  }
+
+  /* Footer: link lists side by side */
+  .site-footer {
+    padding-top: 54px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 20px;
+    margin-bottom: 36px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col-title {
+    margin-bottom: 14px;
+  }
+}

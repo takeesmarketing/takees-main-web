@@ -77,12 +77,16 @@ AddType font/woff     .woff
   RewriteCond %{THE_REQUEST} \s/+kochi(\.html|/|/index\.html)?[\s?]
   RewriteRule ^ /digital-marketing-agency-kochi/ [R=301,L]
 
-  # The Bangalore page is at /digital-marketing-company-in-bangalore/ (served from bangalore.html)
-  RewriteRule ^digital-marketing-company-in-bangalore$ /digital-marketing-company-in-bangalore/ [R=301,L]
-  RewriteRule ^digital-marketing-company-in-bangalore/$ /bangalore.html [L]
-  # Old Bangalore addresses (/bangalore, /bangalore.html, /bangalore/, /bangalore/index.html) → the new one
+  # The Kannur page is at /digital-marketing-company-in-kannur/ (served from kannur.html)
+  RewriteRule ^digital-marketing-company-in-kannur$ /digital-marketing-company-in-kannur/ [R=301,L]
+  RewriteRule ^digital-marketing-company-in-kannur/$ /kannur.html [L]
+  RewriteCond %{THE_REQUEST} \s/+kannur(\.html|/|/index\.html)?[\s?]
+  RewriteRule ^ /digital-marketing-company-in-kannur/ [R=301,L]
+
+  # The home page is now the Bangalore page. Its old addresses → the home page
+  RewriteRule ^digital-marketing-company-in-bangalore/?$ / [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+bangalore(\.html|/|/index\.html)?[\s?]
-  RewriteRule ^ /digital-marketing-company-in-bangalore/ [R=301,L]
+  RewriteRule ^ / [R=301,L]
 
   # The campaign landing page moved from /marketing-campaign/ to /takees-landing-page/
   # (ad links with UTM tags keep their query string through the redirect)
@@ -104,8 +108,8 @@ AddType font/woff     .woff
   RewriteRule ^(digital-marketing-company-achievements|portfolio2?|vastragni-branding|wgl-2|branding-v)/?$ /achievements [R=301,L]
   RewriteRule ^(contact-takees-marketing-company|contact-page-of-best-digital-marketing-agency-in-kannur)/?$ /contact [R=301,L]
   RewriteRule ^best-digital-marketing-agency-in-bangalore/?$ /blog-details [R=301,L]
-  RewriteRule ^(best-digital-marketing-company-in-bangalore(-takees)?|social-media-marketing-in-bangalore|website-developer-in-bangalore)/?$ /digital-marketing-company-in-bangalore/ [R=301,L]
-  RewriteRule ^(digital-marketing-company-in-kannur|website-developer-in-kannur|social-media-marketing-for-small-businesses-in-kannur)/?$ / [R=301,L]
+  RewriteRule ^(best-digital-marketing-company-in-bangalore(-takees)?|social-media-marketing-in-bangalore|website-developer-in-bangalore)/?$ / [R=301,L]
+  RewriteRule ^(website-developer-in-kannur|social-media-marketing-for-small-businesses-in-kannur)/?$ /digital-marketing-company-in-kannur/ [R=301,L]
   RewriteRule ^(latest-ai-tools-for-marketers-to-use-not-to-miss-it|best-ai-tools-of-2026)/?$ /ai-tools [R=301,L]
   RewriteRule ^co-working-space-in-kannur-takees-park-kannur/?$ https://takeescowork.com/ [R=301,L]
 

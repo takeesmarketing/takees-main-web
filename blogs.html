@@ -33,8 +33,9 @@
   <meta name="twitter:image" content="https://takees.in/images/takees-logo.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261224-1">
-  <link rel="stylesheet" href="css/responsive.css?v=20261118-1">
+  <link rel="stylesheet" href="css/style.css?v=20261228-1">
+  <link rel="stylesheet" href="css/responsive.css?v=20261226-4">
+  <link rel="stylesheet" href="css/blogs.css?v=20261228-10">
 
   <!-- Favicon -->
   <link rel="icon" href="/takees-logo.ico" sizes="48x48">
@@ -90,573 +91,324 @@
   <!-- =========================================================================
        BLOG LISTING SECTION WITH CATEGORY FILTER
        ========================================================================= -->
-  <section class="section" id="blogListing">
+  <section class="bl-section" id="blogListing">
     <div class="container">
-      <!-- Filter Buttons -->
-      <div class="blog-filters">
-        <button class="filter-btn active" data-filter="all">All Articles</button>
-        <button class="filter-btn" data-filter="seo">SEO &amp; Growth</button>
-        <button class="filter-btn" data-filter="social">Social Media</button>
-        <button class="filter-btn" data-filter="ads">Paid Ads</button>
-        <button class="filter-btn" data-filter="ai">AI Marketing</button>
+
+      <!-- Newest post is the big card, the next four are the list beside it.
+           When a post is added: make it the big card, move the others down one,
+           and add its card first in the list below with data-top. Only the
+           newest five cards keep data-top. bl-feature-low lifts a photo whose
+           subject is at its bottom edge, so the title does not cover it. -->
+      <div class="bl-top">
+        <a href="/blogs/bangalore-business-mentioned-in-ai-search-answers" class="bl-feature bl-feature-low">
+          <img src="assets/images/blogs/latest/bangalore-business-mentioned-in-ai-search-answers.webp?v=20261228e" width="1500" height="1440" fetchpriority="high"
+            alt="Vidhana Soudha in Bangalore under a blue sky with white clouds, feature image of blog by Takees Marketing on getting a Bangalore business mentioned in AI search answers">
+          <span class="bl-feature-panel">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <strong class="bl-feature-title">How to Get Your Bangalore Business Mentioned in AI Search Answers</strong>
+            <span class="bl-meta"><span>Dec 22, 2026</span><span>5 min read</span></span>
+          </span>
+        </a>
+
+        <div class="bl-latest">
+          <h2>Latest posts</h2>
+          <ul>
+            <li>
+              <a href="/blogs/chatgpt-skydive">
+                <img src="assets/images/blogs/latest/chatgpt-skydive.webp?v=20261228b" width="240" height="240" alt="">
+                <span>
+                  <strong>ChatGPT Skydive Launch: Control Your Mac by Voice or Text</strong>
+                  <span class="bl-meta"><span>Dec 18, 2026</span><span>5 min read</span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/blogs/google-business-profile-vs-chatgpt-business-hub">
+                <img src="assets/images/blogs/latest/google-business-profile-vs-chatgpt-business-hub.webp?v=20261228b" width="240" height="240" alt="">
+                <span>
+                  <strong>Google Business Profile vs ChatGPT Business Hub: What Changes for Your Business</strong>
+                  <span class="bl-meta"><span>Dec 11, 2026</span><span>5 min read</span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/blogs/google-december-2026-spam-update">
+                <img src="assets/images/blogs/latest/google-december-2026-spam-update.webp?v=20261228b" width="240" height="240" alt="">
+                <span>
+                  <strong>Google December 2026 Spam Update: What It Means for Your Website</strong>
+                  <span class="bl-meta"><span>Dec 9, 2026</span><span>4 min read</span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/blogs/instagram-ai-content-labeling">
+                <img src="assets/images/blogs/latest/instagram-ai-content-labeling.webp?v=20261228b" width="240" height="240" alt="">
+                <span>
+                  <strong>Instagram Ups Enforcement of AI Content Labeling: What Creators and Brands Need to Know</strong>
+                  <span class="bl-meta"><span>Dec 8, 2026</span><span>6 min read</span></span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Blogs Grid -->
-      <div class="blogs-grid-3">
-        <!-- Blog: Dec 22, 2026 - Bangalore Business in AI Search Answers -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/bangalore-business-mentioned-in-ai-search-answers.jpg?v=20261222"
-              alt="Bangalore skyline with tall buildings under a cloudy sky, feature image of blog by Takees Marketing on getting a Bangalore business mentioned in AI search answers"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Dec 22, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/bangalore-business-mentioned-in-ai-search-answers">How to Get Your Bangalore Business Mentioned in AI Search Answers</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn how to get your Bangalore business mentioned in AI search answers with local SEO, clear content, reviews and trusted listings.
-            </p>
-            <a href="/blogs/bangalore-business-mentioned-in-ai-search-answers" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+      <div class="bl-head" id="articles">
+        <h2 id="blHeading">More articles</h2>
+        <div class="bl-arrows" hidden>
+          <button type="button" class="bl-arrow" data-step="-1" aria-label="Previous articles"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+          <button type="button" class="bl-arrow" data-step="1" aria-label="Next articles"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="bl-filters" role="group" aria-label="Filter articles by topic" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="seo" aria-pressed="false">SEO &amp; Growth</button>
+          <button type="button" data-filter="social" aria-pressed="false">Social Media</button>
+          <button type="button" data-filter="ads" aria-pressed="false">Paid Ads</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI Marketing</button>
+        </div>
+      </div>
+
+      <div class="bl-grid" id="blGrid">
+        <article class="bl-card" data-category="seo" data-top>
+          <img src="assets/images/blogs/photos/bangalore-business-mentioned-in-ai-search-answers.webp?v=20261228d" width="800" height="450" loading="lazy"
+            alt="Vidhana Soudha in Bangalore under a blue sky with white clouds, feature image of blog by Takees Marketing on getting a Bangalore business mentioned in AI search answers">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/bangalore-business-mentioned-in-ai-search-answers">How to Get Your Bangalore Business Mentioned in AI Search Answers</a></h3>
+            <p class="bl-excerpt">Learn how to get your Bangalore business mentioned in AI search answers with local SEO, clear content, reviews and trusted listings.</p>
+            <p class="bl-meta"><span>Dec 22, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 18, 2026 - ChatGPT Skydive -->
-        <article class="blog-card" data-category="ai">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/chatgpt-skydive.jpg?v=20261218"
-              alt="MacBook on a desk by a window overlooking city buildings, feature image of blog by Takees Marketing on ChatGPT Skydive"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">AI Marketing</span>
-              <span class="blog-date">Dec 18, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/chatgpt-skydive">ChatGPT Skydive Launch: Control Your Mac by Voice or Text</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              ChatGPT Skydive lets you control your Mac by voice or text. See how it works, who gets access, usage limits and what marketers should know.
-            </p>
-            <a href="/blogs/chatgpt-skydive" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="ai" data-top>
+          <img src="assets/images/blogs/photos/chatgpt-skydive.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="MacBook on a desk by a window overlooking city buildings, feature image of blog by Takees Marketing on ChatGPT Skydive">
+          <div class="bl-card-body">
+            <span class="bl-tag">AI Marketing</span>
+            <h3><a href="/blogs/chatgpt-skydive">ChatGPT Skydive Launch: Control Your Mac by Voice or Text</a></h3>
+            <p class="bl-excerpt">ChatGPT Skydive lets you control your Mac by voice or text. See how it works, who gets access, usage limits and what marketers should know.</p>
+            <p class="bl-meta"><span>Dec 18, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 11, 2026 - Google Business Profile vs ChatGPT Business Hub -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/google-business-profile-vs-chatgpt-business-hub.jpg?v=20261211"
-              alt="Phone showing a local business listing on Google Maps, feature image of blog by Takees Marketing on Google Business Profile vs ChatGPT Business Hub"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Dec 11, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/google-business-profile-vs-chatgpt-business-hub">Google Business Profile vs ChatGPT Business Hub: What Changes for Your Business</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Google Business Profile vs ChatGPT Business Hub explained. See who can claim, what you can edit and how to track results on both.
-            </p>
-            <a href="/blogs/google-business-profile-vs-chatgpt-business-hub" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo" data-top>
+          <img src="assets/images/blogs/photos/google-business-profile-vs-chatgpt-business-hub.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Phone showing a local business listing on Google Maps, feature image of blog by Takees Marketing on Google Business Profile vs ChatGPT Business Hub">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/google-business-profile-vs-chatgpt-business-hub">Google Business Profile vs ChatGPT Business Hub: What Changes for Your Business</a></h3>
+            <p class="bl-excerpt">Google Business Profile vs ChatGPT Business Hub explained. See who can claim, what you can edit and how to track results on both.</p>
+            <p class="bl-meta"><span>Dec 11, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 9, 2026 - Google December 2026 Spam Update -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/google-december-2026-spam-update.jpg?v=20261209"
-              alt="Paper airplane with the word SPAM written on it, feature image of blog by Takees Marketing on the Google December 2026 spam update"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Dec 9, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/google-december-2026-spam-update">Google December 2026 Spam Update: What It Means for Your Website</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              The Google December 2026 spam update is rolling out now. Learn what it is, who it affects and what to check on your site right away.
-            </p>
-            <a href="/blogs/google-december-2026-spam-update" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo" data-top>
+          <img src="assets/images/blogs/photos/google-december-2026-spam-update.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Paper airplane with the word SPAM written on it, feature image of blog by Takees Marketing on the Google December 2026 spam update">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/google-december-2026-spam-update">Google December 2026 Spam Update: What It Means for Your Website</a></h3>
+            <p class="bl-excerpt">The Google December 2026 spam update is rolling out now. Learn what it is, who it affects and what to check on your site right away.</p>
+            <p class="bl-meta"><span>Dec 9, 2026</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 8, 2026 - Instagram AI Content Labeling -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/instagram-ai-content-labeling.jpg?v=20261209"
-              alt="Smartphone on a tripod recording a creator on a sofa, feature image of blog by Takees Marketing on Instagram AI content labeling"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">Dec 8, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/instagram-ai-content-labeling">Instagram Ups Enforcement of AI Content Labeling: What Creators and Brands Need to Know</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Instagram AI content labeling is now stricter. Learn what must be labeled, what happens if you skip it, and how to protect your reach.
-            </p>
-            <a href="/blogs/instagram-ai-content-labeling" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social" data-top>
+          <img src="assets/images/blogs/photos/instagram-ai-content-labeling.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Smartphone on a tripod recording a creator on a sofa, feature image of blog by Takees Marketing on Instagram AI content labeling">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/instagram-ai-content-labeling">Instagram Ups Enforcement of AI Content Labeling: What Creators and Brands Need to Know</a></h3>
+            <p class="bl-excerpt">Instagram AI content labeling is now stricter. Learn what must be labeled, what happens if you skip it, and how to protect your reach.</p>
+            <p class="bl-meta"><span>Dec 8, 2026</span><span>6 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 4, 2026 - Search Generative AI Performance Reports -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/search-generative-ai-performance-reports-in-search-console.jpg?v=20261207p"
-              alt="Laptop showing an analytics dashboard with charts, feature image of blog by Takees Marketing on the Search Generative AI performance reports in Google Search Console"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Dec 4, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/search-generative-ai-performance-reports-in-search-console">Introducing Search Generative AI Performance Reports in Search Console</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn how Search Generative AI performance reports in Search Console show your AI Overviews and AI Mode clicks, impressions and CTR.
-            </p>
-            <a href="/blogs/search-generative-ai-performance-reports-in-search-console" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/search-generative-ai-performance-reports-in-search-console.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Laptop showing an analytics dashboard with charts, feature image of blog by Takees Marketing on the Search Generative AI performance reports in Google Search Console">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/search-generative-ai-performance-reports-in-search-console">Introducing Search Generative AI Performance Reports in Search Console</a></h3>
+            <p class="bl-excerpt">Learn how Search Generative AI performance reports in Search Console show your AI Overviews and AI Mode clicks, impressions and CTR.</p>
+            <p class="bl-meta"><span>Dec 4, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Dec 1, 2026 - LinkedIn Data Download Changes -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/linkedin-data-download-changes.jpg?v=20261207p"
-              alt="Smartphone showing the LinkedIn logo on a desk, feature image of blog by Takees Marketing on the LinkedIn data download changes"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">Dec 1, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/linkedin-data-download-changes">LinkedIn Data Download Changes: What You Need to Know</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              LinkedIn data download changes start on Dec 20, 2026. See what is being removed and what to do now. Connect with Takees Marketing today.
-            </p>
-            <a href="/blogs/linkedin-data-download-changes" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/linkedin-data-download-changes.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Smartphone showing the LinkedIn logo on a desk, feature image of blog by Takees Marketing on the LinkedIn data download changes">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/linkedin-data-download-changes">LinkedIn Data Download Changes: What You Need to Know</a></h3>
+            <p class="bl-excerpt">LinkedIn data download changes start on Dec 20, 2026. See what is being removed and what to do now. Connect with Takees Marketing today.</p>
+            <p class="bl-meta"><span>Dec 1, 2026</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Nov 25, 2026 - Google December 2026 Core Update -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/google-december-2026-core-update.jpg?v=20261207p"
-              alt="Google Search suggestions on a computer screen, feature image of blog by Takees Marketing on the Google December 2026 core update"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Nov 25, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/google-december-2026-core-update">Google’s November update is done, and the December 2026 Core Update Is Next. Here Is What Businesses Should Do Now</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Rankings could shift twice before New Year. Here's what Google's December 2026 core update means for sites in India and worldwide, and how to prepare.
-            </p>
-            <a href="/blogs/google-december-2026-core-update" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/google-december-2026-core-update.webp?v=20261228b" width="800" height="450" loading="lazy"
+            alt="Google search page open on a tablet in dark mode, feature image of blog by Takees Marketing on the Google December 2026 core update">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/google-december-2026-core-update">Google’s November update is done, and the December 2026 Core Update Is Next. Here Is What Businesses Should Do Now</a></h3>
+            <p class="bl-excerpt">Rankings could shift twice before New Year. Here's what Google's December 2026 core update means for sites in India and worldwide, and how to prepare.</p>
+            <p class="bl-meta"><span>Nov 25, 2026</span><span>7 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Nov 23, 2026 - Digital Marketing Cost in Kochi -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/digital-marketing-cost-kochi.jpg?v=20261207p"
-              alt="Chinese fishing net and boats at sunset in Kochi, feature image of blog by Takees Marketing on the digital marketing cost in Kochi 2026 guide"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Nov 23, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/digital-marketing-cost-kochi">How Much Does Digital Marketing Cost in Kochi in 2026</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              See what digital marketing costs in Kochi in 2026. Price ranges for SEO, social media, ads, websites and video, plus what agency fees do and don't include.
-            </p>
-            <a href="/blogs/digital-marketing-cost-kochi" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/digital-marketing-cost-kochi.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Chinese fishing net and boats at sunset in Kochi, feature image of blog by Takees Marketing on the digital marketing cost in Kochi 2026 guide">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/digital-marketing-cost-kochi">How Much Does Digital Marketing Cost in Kochi in 2026</a></h3>
+            <p class="bl-excerpt">See what digital marketing costs in Kochi in 2026. Price ranges for SEO, social media, ads, websites and video, plus what agency fees do and don't include.</p>
+            <p class="bl-meta"><span>Nov 23, 2026</span><span>9 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Nov 20, 2026 - ChatGPT Ads in India -->
-        <article class="blog-card" data-category="ads">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/chatgpt-ads-india.jpg?v=20261207p"
-              alt="Smartphone showing the ChatGPT app menu, resting on a laptop keyboard, feature image of blog by Takees Marketing on ChatGPT Ads in India"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Paid Ads</span>
-              <span class="blog-date">Nov 20, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/chatgpt-ads-india">ChatGPT Ads in India Are Live. Should Your Business Advertise?</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              ChatGPT ads are live in India for ₹725 a day. See the real costs, which businesses can advertise, which are blocked, and how to run a smart first test.
-            </p>
-            <a href="/blogs/chatgpt-ads-india" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="ads">
+          <img src="assets/images/blogs/photos/chatgpt-ads-india.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Smartphone showing the ChatGPT app menu, resting on a laptop keyboard, feature image of blog by Takees Marketing on ChatGPT Ads in India">
+          <div class="bl-card-body">
+            <span class="bl-tag">Paid Ads</span>
+            <h3><a href="/blogs/chatgpt-ads-india">ChatGPT Ads in India Are Live. Should Your Business Advertise?</a></h3>
+            <p class="bl-excerpt">ChatGPT ads are live in India for ₹725 a day. See the real costs, which businesses can advertise, which are blocked, and how to run a smart first test.</p>
+            <p class="bl-meta"><span>Nov 20, 2026</span><span>9 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Nov 18, 2026 - ChatGPT Business Hub -->
-        <article class="blog-card" data-category="ai">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/chatgpt-business-hub-india.jpg?v=20261207p"
-              alt="Laptop showing the ChatGPT home screen asking &quot;What can I help with?&quot;, feature image of blog by Takees Marketing on the ChatGPT Business Hub guide for Indian businesses"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">AI Marketing</span>
-              <span class="blog-date">Nov 18, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/chatgpt-business-hub-india">ChatGPT Business Hub: How Indian Businesses Can Claim Their Listing (2026 Guide)</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              OpenAI’s new ChatGPT Business Hub lets brands claim their listing. Here’s what Indian businesses can do today, step by step, plus what’s still US-only.
-            </p>
-            <a href="/blogs/chatgpt-business-hub-india" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="ai">
+          <img src="assets/images/blogs/photos/chatgpt-business-hub-india.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Laptop showing the ChatGPT home screen asking &quot;What can I help with?&quot;, feature image of blog by Takees Marketing on the ChatGPT Business Hub guide for Indian businesses">
+          <div class="bl-card-body">
+            <span class="bl-tag">AI Marketing</span>
+            <h3><a href="/blogs/chatgpt-business-hub-india">ChatGPT Business Hub: How Indian Businesses Can Claim Their Listing (2026 Guide)</a></h3>
+            <p class="bl-excerpt">OpenAI’s new ChatGPT Business Hub lets brands claim their listing. Here’s what Indian businesses can do today, step by step, plus what’s still US-only.</p>
+            <p class="bl-meta"><span>Nov 18, 2026</span><span>10 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog: Nov 11, 2026 - Google November 2026 Core Update -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/google-november-2026-core-update.jpg?v=20261207p"
-              alt="Computer screen showing the Google Search home page, feature image of blog by Takees Marketing on the Google November 2026 core update"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Nov 11, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/google-november-2026-core-update">Google November 2026 Core Update: What Kerala &amp; Bangalore Businesses Should Do Now</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Google’s November 2026 core update is rolling out. Here’s what changed, what to check, and what not to do. A practical guide from Takees Marketing.
-            </p>
-            <a href="/blogs/google-november-2026-core-update" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/google-november-2026-core-update.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Computer screen showing the Google Search home page, feature image of blog by Takees Marketing on the Google November 2026 core update">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/google-november-2026-core-update">Google November 2026 Core Update: What Kerala &amp; Bangalore Businesses Should Do Now</a></h3>
+            <p class="bl-excerpt">Google’s November 2026 core update is rolling out. Here’s what changed, what to check, and what not to do. A practical guide from Takees Marketing.</p>
+            <p class="bl-meta"><span>Nov 11, 2026</span><span>9 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 1: May 26, 2026 - Instagram Carousel Captions -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/instagram-carousel-captions.jpg?v=20261207p"
-              alt="3D Instagram logo on a dark blue background, feature image of blog by Takees Marketing on the Instagram carousel captions update"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">May 26, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/instagram-carousel-captions">Instagram Carousel Captions Are Finally Here | New Update</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Discover how Instagram carousel captions improve storytelling, engagement, branding, and audience interaction. Read More!
-            </p>
-            <a href="/blogs/instagram-carousel-captions" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/instagram-carousel-captions.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="3D Instagram logo on a dark blue background, feature image of blog by Takees Marketing on the Instagram carousel captions update">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/instagram-carousel-captions">Instagram Carousel Captions Are Finally Here | New Update</a></h3>
+            <p class="bl-excerpt">Discover how Instagram carousel captions improve storytelling, engagement, branding, and audience interaction. Read More!</p>
+            <p class="bl-meta"><span>May 26, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 2: May 19, 2026 - Instagram Instants -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/instagram-instants.jpg?v=20261207p"
-              alt="Hand holding a smartphone showing an Instagram feed, feature image of blog by Takees Marketing on the Instagram Instants feature guide"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">May 19, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/instagram-instants">Instagram Instants: Know About Instagram's New Feature</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Instagram Instants is Instagram's exciting new feature that lets you share real, unedited photos that disappear after being viewed. Check out more!
-            </p>
-            <a href="/blogs/instagram-instants" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/instagram-instants.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Hand holding a smartphone showing an Instagram feed, feature image of blog by Takees Marketing on the Instagram Instants feature guide">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/instagram-instants">Instagram Instants: Know About Instagram's New Feature</a></h3>
+            <p class="bl-excerpt">Instagram Instants is Instagram's exciting new feature that lets you share real, unedited photos that disappear after being viewed. Check out more!</p>
+            <p class="bl-meta"><span>May 19, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 3: Mar 12, 2026 - Meta Ads New Targeting Update -->
-        <article class="blog-card" data-category="ads">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/meta-ads-new-targeting-update.jpg?v=20261207p"
-              alt="Person browsing Facebook on a laptop and a smartphone, feature image of blog by Takees Marketing on the Meta Ads new targeting update"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Paid Ads</span>
-              <span class="blog-date">Mar 12, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/meta-ads-new-targeting-update">Meta Ads New Targeting Update: Describe Your Audience</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Meta Ads' new targeting update lets advertisers describe their audience instead of relying only on manual targeting. Learn how it's working!
-            </p>
-            <a href="/blogs/meta-ads-new-targeting-update" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="ads">
+          <img src="assets/images/blogs/photos/meta-ads-new-targeting-update.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Person browsing Facebook on a laptop and a smartphone, feature image of blog by Takees Marketing on the Meta Ads new targeting update">
+          <div class="bl-card-body">
+            <span class="bl-tag">Paid Ads</span>
+            <h3><a href="/blogs/meta-ads-new-targeting-update">Meta Ads New Targeting Update: Describe Your Audience</a></h3>
+            <p class="bl-excerpt">Meta Ads' new targeting update lets advertisers describe their audience instead of relying only on manual targeting. Learn how it's working!</p>
+            <p class="bl-meta"><span>Mar 12, 2026</span><span>5 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 4: Feb 14, 2026 - How Does Instagram Search Engine Work? -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/how-does-instagram-search-engine-work-guide.jpg?v=20261207p"
-              alt="Hand holding a smartphone showing the Instagram login page, feature image of blog by Takees Marketing on how Instagram search works"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">Feb 14, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/how-instagram-search-works">How Does Instagram Search Engine Work? | 2026 Guide</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              How does Instagram search engine work? Learn how Instagram search works and how to use SEO-friendly keywords to rank your page.
-            </p>
-            <a href="/blogs/how-instagram-search-works" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/how-does-instagram-search-engine-work-guide.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Hand holding a smartphone showing the Instagram login page, feature image of blog by Takees Marketing on how Instagram search works">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/how-instagram-search-works">How Does Instagram Search Engine Work? | 2026 Guide</a></h3>
+            <p class="bl-excerpt">How does Instagram search engine work? Learn how Instagram search works and how to use SEO-friendly keywords to rank your page.</p>
+            <p class="bl-meta"><span>Feb 14, 2026</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 5: Jan 12, 2026 - What is 70/20/10 Rule in Digital Marketing? -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/what-is-70-20-10-rule-in-digital-marketing.jpg?v=20261207p"
-              alt="Man drawing a marketing email flow on a whiteboard, feature image of blog by Takees Marketing on the 70/20/10 rule in digital marketing guide"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Jan 12, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/70-20-10-rule-digital-marketing">What Is 70/20/10 Rule In Digital Marketing? A Simple Guide</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn what is 70/20/10 rule in digital marketing, how it works, and how brands use it to balance consistency, growth, and experimentation.
-            </p>
-            <a href="/blogs/70-20-10-rule-digital-marketing" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/what-is-70-20-10-rule-in-digital-marketing.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Man drawing a marketing email flow on a whiteboard, feature image of blog by Takees Marketing on the 70/20/10 rule in digital marketing guide">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/70-20-10-rule-digital-marketing">What Is 70/20/10 Rule In Digital Marketing? A Simple Guide</a></h3>
+            <p class="bl-excerpt">Learn what is 70/20/10 rule in digital marketing, how it works, and how brands use it to balance consistency, growth, and experimentation.</p>
+            <p class="bl-meta"><span>Jan 12, 2026</span><span>3 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 6: Jan 9, 2026 - How Long Does Digital Marketing Take to Show Results -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/how-long-does-digital-marketing-take-to-show-results.jpg?v=20261207p"
-              alt="Monitor showing website analytics graphs, feature image of blog by Takees Marketing on how long digital marketing takes to show results"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Jan 9, 2026</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/digital-marketing-results-timeline">How Long Does Digital Marketing Take To Show Results?</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              How long does digital marketing take to show results? Learn realistic timelines for SEO, social media, ads, and content marketing. Read More!
-            </p>
-            <a href="/blogs/digital-marketing-results-timeline" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/how-long-does-digital-marketing-take-to-show-results.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Monitor showing website analytics graphs, feature image of blog by Takees Marketing on how long digital marketing takes to show results">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/digital-marketing-results-timeline">How Long Does Digital Marketing Take To Show Results?</a></h3>
+            <p class="bl-excerpt">How long does digital marketing take to show results? Learn realistic timelines for SEO, social media, ads, and content marketing. Read More!</p>
+            <p class="bl-meta"><span>Jan 9, 2026</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 7: Dec 18, 2025 - Latest Instagram Updates -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/latest-instagram-updates.jpg?v=20261207p"
-              alt="Smartphone screen showing the Instagram logo, feature image of blog by Takees Marketing on the latest Instagram updates"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">Dec 18, 2025</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/latest-instagram-updates">Instagram Updates: What’s New | Takees Marketing Blog Post</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn about the latest Instagram updates, what has changed, and how these updates impact reach, engagement, and content strategy.
-            </p>
-            <a href="/blogs/latest-instagram-updates" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/latest-instagram-updates.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Smartphone screen showing the Instagram logo, feature image of blog by Takees Marketing on the latest Instagram updates">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/latest-instagram-updates">Instagram Updates: What’s New | Takees Marketing Blog Post</a></h3>
+            <p class="bl-excerpt">Learn about the latest Instagram updates, what has changed, and how these updates impact reach, engagement, and content strategy.</p>
+            <p class="bl-meta"><span>Dec 18, 2025</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 8: Dec 9, 2025 - Purple Cow Marketing -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/purple-cow-theory-what-it-means.jpg?v=20261207p"
-              alt="Close-up of a black and white cow’s face in purple light, feature image of blog by Takees Marketing on Purple Cow marketing"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Dec 9, 2025</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/purple-cow-marketing">Purple Cow Marketing: How to Make Your Brand Stand Out in a Crowded Market</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              A simple and human friendly explanation of the purple cow theory, why people ask about it, and how brands can use it to stand out.
-            </p>
-            <a href="/blogs/purple-cow-marketing" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/purple-cow-theory-what-it-means.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Close-up of a black and white cow’s face in purple light, feature image of blog by Takees Marketing on Purple Cow marketing">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/purple-cow-marketing">Purple Cow Marketing: How to Make Your Brand Stand Out in a Crowded Market</a></h3>
+            <p class="bl-excerpt">A simple and human friendly explanation of the purple cow theory, why people ask about it, and how brands can use it to stand out.</p>
+            <p class="bl-meta"><span>Dec 9, 2025</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 9: Nov 29, 2025 - How to Start Business from Zero: A Simple and Practical Guide -->
-        <article class="blog-card" data-category="seo">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/how-to-start-business-from-zero-a-practical-guide.jpg?v=20261207p"
-              alt="Small business owner working at the counter of her flower shop, feature image of blog by Takees Marketing on how to start a business from zero"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">SEO &amp; Growth</span>
-              <span class="blog-date">Nov 29, 2025</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/how-to-start-business-from-zero">How To Start Business From Zero: Simple Steps For Beginners</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              A clear and simple guide on how to start business from zero, covering planning, branding, marketing and early growth strategies.
-            </p>
-            <a href="/blogs/how-to-start-business-from-zero" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="seo">
+          <img src="assets/images/blogs/photos/how-to-start-business-from-zero-a-practical-guide.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Small business owner working at the counter of her flower shop, feature image of blog by Takees Marketing on how to start a business from zero">
+          <div class="bl-card-body">
+            <span class="bl-tag">SEO &amp; Growth</span>
+            <h3><a href="/blogs/how-to-start-business-from-zero">How To Start Business From Zero: Simple Steps For Beginners</a></h3>
+            <p class="bl-excerpt">A clear and simple guide on how to start business from zero, covering planning, branding, marketing and early growth strategies.</p>
+            <p class="bl-meta"><span>Nov 29, 2025</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 10: Nov 14, 2025 - Simple Guide: How to Build a Brand -->
-        <article class="blog-card" data-category="social">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/how-to-build-a-brand-through-social-media-simple-guide.jpg?v=20261207p"
-              alt="Blue Meta logo surrounded by Instagram, Facebook, WhatsApp and Messenger icons, feature image of blog by Takees Marketing on how to build a brand through social media"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">Social Media</span>
-              <span class="blog-date">Nov 14, 2025</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/build-brand-through-social-media">How To Build A Brand Through Social Media: Simple Guide</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn how to build a brand through social media using simple steps, clear strategies, and practical content ideas. Don't Miss Out!
-            </p>
-            <a href="/blogs/build-brand-through-social-media" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="social">
+          <img src="assets/images/blogs/photos/how-to-build-a-brand-through-social-media-simple-guide.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Blue Meta logo surrounded by Instagram, Facebook, WhatsApp and Messenger icons, feature image of blog by Takees Marketing on how to build a brand through social media">
+          <div class="bl-card-body">
+            <span class="bl-tag">Social Media</span>
+            <h3><a href="/blogs/build-brand-through-social-media">How To Build A Brand Through Social Media: Simple Guide</a></h3>
+            <p class="bl-excerpt">Learn how to build a brand through social media using simple steps, clear strategies, and practical content ideas. Don't Miss Out!</p>
+            <p class="bl-meta"><span>Nov 14, 2025</span><span>4 min read</span></p>
           </div>
         </article>
-
-        <!-- Blog 11: Nov 5, 2025 - Good News for Jio Users -->
-        <article class="blog-card" data-category="ai">
-          <div class="blog-thumb-box">
-            <img src="assets/images/blogs/covers/good-news-for-jio-users-to-get-gemini-pro-for-free.jpg?v=20261207p"
-              alt="Smartphone showing Gemini and ChatGPT apps in an AI folder, feature image of blog by Takees Marketing on how Jio users can get Gemini Pro free"
-              class="blog-thumb-img" loading="lazy">
-          </div>
-          <div class="blog-content">
-            <div class="blog-meta-row">
-              <span class="blog-category-tag">AI Marketing</span>
-              <span class="blog-date">Nov 5, 2025</span>
-            </div>
-            <h2 class="blog-item-title">
-              <a href="/blogs/gemini-pro-for-jio-users">How to Add Gemini Pro for All Jio Users | Step-by-Step Guide</a>
-            </h2>
-            <p class="blog-item-excerpt">
-              Learn how to add or claim Gemini Pro for all Jio users with this easy guide. Get free access to Google AI Pro. Why wait! Go and Grab Now!
-            </p>
-            <a href="/blogs/gemini-pro-for-jio-users" class="blog-read-link">
-              Read Article <span class="btn-arrow-icon">↗</span>
-            </a>
+        <article class="bl-card" data-category="ai">
+          <img src="assets/images/blogs/photos/good-news-for-jio-users-to-get-gemini-pro-for-free.webp?v=20261228" width="800" height="450" loading="lazy"
+            alt="Smartphone showing Gemini and ChatGPT apps in an AI folder, feature image of blog by Takees Marketing on how Jio users can get Gemini Pro free">
+          <div class="bl-card-body">
+            <span class="bl-tag">AI Marketing</span>
+            <h3><a href="/blogs/gemini-pro-for-jio-users">How to Add Gemini Pro for All Jio Users | Step-by-Step Guide</a></h3>
+            <p class="bl-excerpt">Learn how to add or claim Gemini Pro for all Jio users with this easy guide. Get free access to Google AI Pro. Why wait! Go and Grab Now!</p>
+            <p class="bl-meta"><span>Nov 5, 2025</span><span>3 min read</span></p>
           </div>
         </article>
       </div>
+
+      <nav class="bl-pages" aria-label="Article pages" hidden>
+        <button type="button" class="bl-arrow" data-step="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <div class="bl-page-numbers"></div>
+        <button type="button" class="bl-arrow" data-step="1" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </nav>
     </div>
   </section>
+  <script src="js/blogs.js?v=20261228-1"></script>
 
   <script>
     // Articles used to open here at /blogs#<article>; send those links to the article page
@@ -766,8 +518,8 @@
         <div>
           <h3 class="footer-col-title">LOCATIONS</h3>
           <ul class="footer-links">
-            <li><a href="/" class="footer-link">Digital Marketing Kannur</a></li>
-            <li><a href="/digital-marketing-company-in-bangalore/" class="footer-link">Digital Marketing Bangalore</a></li>
+            <li><a href="/" class="footer-link">Digital Marketing Bangalore</a></li>
+            <li><a href="/digital-marketing-company-in-kannur/" class="footer-link">Digital Marketing Kannur</a></li>
             <li><a href="/digital-marketing-agency-kochi/" class="footer-link">Digital Marketing Kochi</a></li>
             <li><a href="/contact#whereToFind" class="footer-link">Digital Marketing Calicut</a></li>
           </ul>
